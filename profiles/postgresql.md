@@ -1,6 +1,6 @@
 # Perfil PostgreSQL (`PG`) — perfil relacional preferente
 
-**Estado:** perfil normativo **opt-in** de la v0.1 si el proyecto lo adopta y usa persistencia relacional; PostgreSQL es el perfil **preferente** para proyectos personales nuevos. MariaDB y MySQL son alternativas válidas y extensiones compatibles de este mismo perfil.
+**Estado:** perfil normativo **opt-in** vigente (0.2.0). Usar persistencia relacional lo convierte en candidato; obliga solo si el propietario lo adopta y la adopción queda registrada con fecha en el registro de estado. PostgreSQL es el perfil **preferente** para proyectos personales nuevos. MariaDB y MySQL son alternativas válidas y extensiones compatibles de este mismo perfil.
 **Materializado en:** MVP-09 (2026-12-26).
 **Procedencia:** ver [decisions/provenance.md](../decisions/provenance.md); decisiones DR-07, R-03 y G-4; CORE y modelo de madurez en [core/core-rules.md](../core/core-rules.md) y [core/maturity-model.md](../core/maturity-model.md).
 
@@ -15,7 +15,7 @@
 | **Alcance** | Proyectos con persistencia relacional. PostgreSQL es el perfil preferente para proyectos personales nuevos. MariaDB y MySQL son alternativas válidas/extensiones compatibles del mismo perfil (se adaptan dialecto y herramientas y se documentan diferencias). |
 | **Dependencias** | CORE y niveles; perfil Python/Docker si el acceso se hace desde ellos; documentación de datos/operación. |
 | **Madurez** | L1/L2/L3 según reglas. |
-| **Adopción** | El proyecto declara explícitamente que adopta `PG` en su registro de estado. Un proyecto sin base de datos no adopta ningún perfil de base de datos. |
+| **Adopción** | Usar persistencia relacional convierte `PG` en candidato. Obliga solo cuando el propietario lo adopta y la adopción queda registrada con fecha en el registro de estado; sin adopción registrada, en auditoría se evalúa como «brechas si se adopta». |
 
 ## 2. Reglas específicas
 

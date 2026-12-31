@@ -5,7 +5,7 @@ Plantilla de apoyo: no crea obligaciones nuevas. Las obligaciones proceden de CO
 Cómo usarla:
 1. Elige UN solo bloque según el nivel del componente; no mantengas dos registros con datos contradictorios.
    - L1: copia el bloque L1 en la sección «Nivel y estado» del README.md. No crees docs/state.md.
-   - L2/L3: copia el bloque L2/L3 como docs/state.md. El README enlaza este archivo y no copia la tabla.
+   - L2/L3: copia el bloque L2/L3 como docs/state.md o como registro equivalente único y localizable cuando no haya repositorio. El README o la entrada enlaza este registro y no copia la tabla.
 2. Sustituye los marcadores <...> por información real. Marca «ninguna» o «no aplica» cuando corresponda; no dejes valores ficticios.
 3. Respeta las marcas:
    - [Obligatorio] exigido por una regla aplicable del nivel.
@@ -35,13 +35,14 @@ Cómo usarla:
   - Mantenimiento previsto: <bajo|medio|alto> — <justificación breve si es medio/alto>
   - Superficie de IA: <bajo|medio|alto> — <justificación breve si es medio/alto>
   - Nivel base y refuerzos: <L1|L2|L3; refuerzos por área si existen>
-- **Perfiles adoptados:** <lista de perfiles opt-in o «ninguno»> [Recomendado]
+- **Dominios orientativos y contexto Cliente (si existe):** <opcional; no añade obligaciones>
+- **Tecnologías activadas (perfiles adoptados):** <lista de perfiles opt-in o «ninguno»> [Recomendado]
 - **Exenciones:** <«ninguna» o registro de exenciones de la sección siguiente> [Obligatorio cuando existen exenciones — C-3]
 - **Próximo paso:** <siguiente acción o decisión> [Recomendado]
 
 ## Bloque L2/L3 — docs/state.md
 
-<!-- En L2/L3 este bloque es la fuente única. Enlaza desde el README y no dupliques la tabla. -->
+<!-- En L2/L3 este bloque es la fuente única: docs/state.md o registro equivalente único y localizable. Enlaza desde la entrada o README y no dupliques la tabla. -->
 
 ### Identificación y clasificación [Obligatorio en L2/L3 — core/maturity-model.md §9]
 
@@ -57,7 +58,11 @@ Cómo usarla:
   - Mantenimiento previsto: <bajo|medio|alto> — <justificación breve si es medio/alto>
   - Superficie de IA: <bajo|medio|alto> — <justificación breve si es medio/alto>
 - **Nivel base y refuerzos:** <L1|L2|L3; refuerzos por área si existen>
-- **Perfiles adoptados:** <lista de perfiles opt-in o «ninguno»>
+- **Nivel exigido por clasificación:** <L1|L2|L3 según las ocho dimensiones> [Recomendado]
+- **Nivel objetivo elegido:** <nivel que el propietario se propone cumplir, si difiere del exigido> [Recomendado]
+- **Estado de cumplimiento:** <cumple | no cumple, deuda listada | cumple con exenciones registradas; declarar un nivel exige evidencia por requisito> [Recomendado]
+- **Dominios orientativos y contexto Cliente (si existe):** <opcional; no añade obligaciones>
+- **Tecnologías activadas (perfiles adoptados):** <perfil y fecha de adopción registrada, o «ninguno»; usar una tecnología solo lo convierte en candidato>
 
 ### Estado actual [Obligatorio en L2/L3 — L2-09]
 

@@ -1,8 +1,9 @@
-# Guía de adaptación a OpenCode
+# Adaptador OpenCode
 
-**Estado:** guía de adaptación de la v0.1; **no crea obligaciones nuevas ni reglas propias**. OpenCode es el primer consumidor, no un requisito del estándar. Las obligaciones aplicables son las de [core/core-rules.md](../core/core-rules.md), [core/maturity-model.md](../core/maturity-model.md) y los perfiles adoptados.
+**Estado:** adaptador específico de agente, Experimental, vigente desde la 0.2.0; **no crea obligaciones nuevas ni reglas propias**. OpenCode es un consumidor sustituible, no un requisito del estándar. Las obligaciones aplicables son las de [core/core-rules.md](../core/core-rules.md), [core/maturity-model.md](../core/maturity-model.md) y los perfiles adoptados; el contrato común portable está en [guides/contrato-de-agentes.md](contrato-de-agentes.md).
+**Madurez:** **Experimental.** Revisión documental (2026-12-26) y prueba parcial de rutas (2026-12-29, OpenCode v2.5.1 en `HOME` temporal; ver [opencode-standard-project-skills.md](opencode-standard-project-skills.md) §7), con descubrimiento de skills en vivo **sin confirmar** y sin prueba registrada de intervención completa validada en el entorno real. Limitaciones verificadas: ejecuta con permisos del usuario del host, la inspección de comandos es orientativa, no tiene barrera técnica propia frente a lo que el entorno permite y la portabilidad a otra herramienta no está demostrada.
 **Alcance:** proyectos que usan agentes con OpenCode; referencia práctica de permisos por nivel. No modifica configuraciones globales de OpenCode ni otros proyectos.
-**Relación:** contrato portable [templates/AGENTS.md](../templates/AGENTS.md); arquitectura portable de Skills y guía [guides/skills.md](skills.md); plantilla [templates/SKILL.md](../templates/SKILL.md); Skill de ejemplo [skills/project-documentation-audit/SKILL.md](../skills/project-documentation-audit/SKILL.md); skills del estándar [standard-project-init](../skills/standard-project-init/SKILL.md) y [standard-project-adopt](../skills/standard-project-adopt/SKILL.md), con guía específica en [opencode-standard-project-skills.md](opencode-standard-project-skills.md).
+**Relación:** contrato común [guides/contrato-de-agentes.md](contrato-de-agentes.md); contrato portable del proyecto [templates/AGENTS.md](../templates/AGENTS.md); arquitectura portable de Skills y guía [guides/skills.md](skills.md); plantilla [templates/SKILL.md](../templates/SKILL.md); Skill de ejemplo [skills/project-documentation-audit/SKILL.md](../skills/project-documentation-audit/SKILL.md); skills del estándar [standard-project-init](../skills/standard-project-init/SKILL.md) y [standard-project-adopt](../skills/standard-project-adopt/SKILL.md), con guía específica en [opencode-standard-project-skills.md](opencode-standard-project-skills.md).
 **Documentación oficial de referencia:** `https://opencode.ai/docs/rules`, `https://opencode.ai/docs/skills`, `https://opencode.ai/docs/permissions` y `https://opencode.ai/docs/config`. Consulta la versión instalada: la interfaz y los nombres de configuración de OpenCode pueden cambiar entre versiones.
 
 > **Portabilidad pendiente (I-2/R-5):** esta guía documenta cómo aplicar el contrato portable en OpenCode; no demuestra portabilidad real a otra herramienta. La prueba comparativa con una segunda herramienta queda pendiente de fases posteriores.
@@ -93,21 +94,15 @@ Política: **sandbox/entorno aislado** (la configuración de permisos no crea el
 
 Controles complementarios obligatorios en L3 (no se logran solo con configuración de permisos): sandbox/entorno aislado, ausencia de credenciales de producción en el entorno del agente, auditoría/registro de acciones relevantes sin datos sensibles y aprobación humana registrada para merge y despliegue (`CORE-09`, `L3-07`). Las aprobaciones de la herramienta no sustituyen el registro de aprobación exigido por el proyecto. Si el despliegue se ejecuta mediante un comando concreto, añade una regla de confirmación o denegación para ese comando y no expongas credenciales de producción en el entorno.
 
-### 4.5 Comprobaciones de coherencia L1/L2/L3
+### 4.5 Remisión a la matriz canónica
 
-| Requisito de nivel | L1 | L2 | L3 |
-|---|---|---|---|
-| Leer/proponer | Libre | Libre | Libre dentro del sandbox |
-| Escribir/editar | Confirmación | Permitido en workspace | Permitido solo en sandbox aislado |
-| Ejecutar en local | Confirmación | Permitido con límites | Permitido en sandbox sin credenciales de producción |
-| Red / servicios externos | Confirmación | Confirmación | Política del entorno; aprobación para acciones externas |
-| Instalar dependencias | Confirmación | Confirmación | Confirmación y validación en sandbox |
-| Acciones destructivas | Confirmación siempre | Confirmación siempre | Confirmación humana + auditoría |
-| Push / merge | Confirmación humana | Confirmación humana | Aprobación humana obligatoria; sin auto-merge |
-| Secretos / producción | Fuera del contexto | Fuera del contexto | Sin credenciales de producción |
-| `AGENTS.md` con agentes | Recomendado | Obligatorio | Obligatorio |
+La matriz canónica de autonomía por nivel —capacidades ordinarias L1/L2/L3 y capacidades sensibles constantes con aprobación humana— vive en [guides/contrato-de-agentes.md](contrato-de-agentes.md) §4. Esta guía no la duplica. Para OpenCode aplican estas particularidades de adaptador:
 
-Esta tabla resume la matriz de `AGENTS.md` ([templates/AGENTS.md](../templates/AGENTS.md)) y las reglas de `core/`; ante duda prevalece la regla aplicable más exigente ([core/README.md](../core/README.md) §3.2).
+- La configuración de permisos es el control efectivo y depende de la versión; `AGENTS.md` y las Skills son declarativos.
+- La política por nivel se aplica en §4.2–§4.4; si una restricción no se puede acotar con fiabilidad, se usa la opción más restrictiva o un sandbox.
+- `AGENTS.md` es recomendado en L1 y obligatorio en L2/L3 cuando se usan agentes.
+- Las aprobaciones de la herramienta no sustituyen el registro de aprobación exigido por el proyecto (`CORE-09`).
+- Ante duda prevalece la regla aplicable más exigente ([core/README.md](../core/README.md) §3.2).
 
 ---
 
@@ -141,7 +136,7 @@ Comprobar en una copia o proyecto de prueba, sin modificar configuración global
 |---|---|---|---|
 | Separación portable/adaptador y `AGENTS.md` (§1–§2) | `core/documentation-system.md` §15; CORE-10; L2-08; L3-07 | I-1, I-2, I-6, I-7 | N-14, N-09 |
 | Descubrimiento de Skills (§3) | `core/documentation-system.md` §15; formato abierto `SKILL.md`; `guides/skills.md` | I-4, I-2 | N-14 |
-| Permisos por nivel y seguridad (§4) | CORE-03, CORE-09, CORE-10; L2-08, L3-07; `templates/AGENTS.md` | I-1, I-2, I-7; R-5 | N-09, N-10, N-14 |
+| Permisos por nivel y seguridad (§4) | CORE-03, CORE-09, CORE-10; L2-08, L3-07; `templates/AGENTS.md`; matriz canónica en `guides/contrato-de-agentes.md` §4 | I-1, I-2, I-7; R-5; ADR-0012 | N-09, N-10, N-14 |
 | Skill de ejemplo y verificación (§5–§6) | `skills/project-documentation-audit/SKILL.md` | I-4 | N-14 |
 
 **Nota de trazabilidad:** OpenCode no es dependencia del estándar (I-2); la portabilidad real queda pendiente de prueba comparativa (I-2/R-5). No se inventan necesidades ni decisiones; la incorporación de Skills funcionales en MVP-08 responde al encargo del propietario y se registra como observación en el registro de construcción del estándar.

@@ -1,8 +1,8 @@
 # `core/` — Vocabulario, capas y regla de dependencia
 
-**Estado:** documento normativo de la v0.1 para vocabulario y capas; no añade reglas de conducta.
+**Estado:** documento normativo vigente (0.2.0) para vocabulario y capas heredadas; incorpora el mapa de zonas del sistema global y no añade reglas de conducta.
 **Alcance:** todo el estándar y los proyectos que lo adoptan.
-**Contenido:** fija el lenguaje común y las reglas de capa, dependencia y precedencia. Las obligaciones universales están en `core/core-rules.md` (`CORE-01`…`CORE-10`) y los requisitos por nivel y exenciones en `core/maturity-model.md`; este documento no los copia ni los amplía.
+**Contenido:** fija el lenguaje común, las reglas de capa, dependencia y precedencia, y el mapa de zonas. Las obligaciones universales están en `core/core-rules.md` (`CORE-01`…`CORE-10`) y los requisitos por nivel y exenciones en `core/maturity-model.md`; este documento no los copia ni los amplía. Marco meta-normativo: [core/constitucion.md](constitucion.md). Mapa de lectura: [core/nucleo-comun.md](nucleo-comun.md).
 
 ---
 
@@ -17,7 +17,7 @@
 | **Guía** | Documento explicativo que orienta sobre cómo aplicar reglas, con opciones y ejemplos; nunca crea obligaciones. Si una práctica debe ser obligatoria, se eleva antes a una capa normativa. |
 | **Capa** | Nivel de la arquitectura del estándar con responsabilidad y carácter propios (normativa, explicativa, soporte u operativa). Solo las capas normativas pueden crear obligaciones; ver §2 y §3. |
 | **Nivel de madurez** | Grado de exigencia asignado a un componente desplegable según su riesgo real, no por tamaño ni líneas de código: **L1 — Básico**, **L2 — Estándar** o **L3 — Avanzado**. Cada nivel incluye íntegramente los requisitos de los niveles anteriores. |
-| **Componente desplegable** | Unidad que se despliega o mantiene por separado; si no se puede separar razonablemente, se clasifica el conjunto. El nivel se asigna por componente desplegable. |
+| **Componente desplegable** | Unidad que se despliega, entrega, opera o mantiene por separado (servicio, sitio, curso, dispositivo, automatización, script); la definición no presupone software y el término se conserva. Si no se puede separar razonablemente, se clasifica el conjunto. El nivel se asigna por componente desplegable. |
 | **Nivel base** | Nivel de un componente resultante de clasificar sus ocho dimensiones de riesgo con la regla del modelo de madurez. |
 | **Nivel efectivo** | Máximo entre el nivel base de un componente y los refuerzos aplicables a una regla o área. Determina qué requisitos deben cumplirse. |
 | **Refuerzo por área** | Nivel adicional de exigencia que se aplica a un área o conjunto de reglas a partir de una dimensión alta, sin reducir el nivel base del componente. Un refuerzo identifica controles adicionales o atención prioritaria; nunca rebaja, limita ni sustituye las obligaciones del nivel base (si el nivel base es L3, todas las áreas mantienen nivel efectivo L3; ver [core/maturity-model.md](maturity-model.md) §5.2–§5.3). |
@@ -27,6 +27,12 @@
 | **Validación** | Comprobación de las reglas aplicables frente a evidencia, con estados y resultados registrados (revisión manual/checklist, comandos, tests y puertas de calidad). Es autodeclaración; no constituye certificación externa. |
 | **Perfil tecnológico** | Adaptador normativo opt-in para un stack concreto que extiende CORE y niveles sin relajarlos ni duplicarlos. Sus reglas obligan solo si el proyecto lo adopta y usa la tecnología; ningún proyecto debe adoptar una tecnología que no usa. |
 | **Documento secundario** | Documento de las capas 4–8 (guías, plantillas, workflows, sistema de validación e integración IA/adaptadores). Explica, ejemplifica, orquesta o verifica reglas existentes y no puede crear obligaciones nuevas. |
+| **Zona** | Agrupación funcional de la arquitectura de la candidata 0.2.0: Constitución, Núcleo común, Dominios, Tecnologías, Adaptadores de agente y Plantillas/skills. Solo las reglas con identificador, disparador y evidencia crean obligaciones; las zonas no crean obligaciones por sí mismas. |
+| **Constitución** | Documento meta-normativo que fija invariantes, principio, regla madre y formato de regla; no crea por sí solo obligaciones de checklist para proyectos. |
+| **Núcleo común** | Mapa de lectura universal de un proyecto; no impone estructura interna ni crea obligaciones. |
+| **Dominio** | Especialización por naturaleza del trabajo y necesidades propias; no la define la tecnología. Se documenta en [dominios/README.md](../dominios/README.md) como taxonomía experimental, sin obligaciones propias. |
+| **Tecnología** | Perfil opt-in asociado a una herramienta o stack usado por el proyecto; solo obliga si se adopta y se usa. |
+| **Adaptador de agente** | Integración concreta y sustituible con un agente o herramienta; no es dependencia arquitectónica del estándar. |
 
 ---
 
@@ -42,11 +48,46 @@ El estándar se organiza en once capas (0–10). **Solo las capas normativas pue
 | 3 | Perfiles tecnológicos | Normativa solo si el proyecto adopta el perfil | Adapta CORE y niveles a un stack concreto sin duplicar ni relajar reglas; solo se activa si el proyecto usa la tecnología. | Sí, únicamente las reglas del perfil adoptado |
 | 4 | Guías | Explicativa | Explica cómo aplicar las reglas, opciones y ejemplos; nunca obligaciones nuevas. | No |
 | 5 | Plantillas | Soporte | Formatos mínimos copiables para README, `AGENTS.md`, ADR/MADR, registro de nivel/estado/exención y DoD; no crean obligaciones. | No |
-| 6 | Workflows | Operativa | Procedimientos repetibles para iniciar, auditar, normalizar, validar y mantener; citan reglas existentes y no crean obligaciones. | No |
+| 6 | Workflows | Operativa | Procedimientos repetibles para validar y mantener; el inicio y la adopción corresponden a las skills `standard-project-init` y `standard-project-adopt`; citan reglas existentes y no crean obligaciones. | No |
 | 7 | Sistema de validación | Operativa | Comprueba reglas con evidencia objetiva y define estados y puertas de calidad; las puertas comprueban reglas existentes y no crean obligaciones. | No |
 | 8 | Integración con IA | Operativa portable y adaptadores | Contrato portable (`AGENTS.md`), autonomía, permisos, secretos y revisión humana; adaptadores por herramienta. Aplica reglas existentes (CORE-10 y requisitos de nivel) y no crea obligaciones. | No |
 | 9 | Distribución, versionado y gobernanza | Soporte normativo | Cómo se consume, versiona, cambia, depreca y publica el estándar (SemVer, CHANGELOG, revisión anual y proceso de cambio). Rige la evolución del estándar; no añade obligaciones de conducta a los proyectos consumidores. | No (para proyectos consumidores) |
 | 10 | Trazabilidad y decisiones | Soporte | Relaciona evidencia, fuentes, decisiones, reglas y validaciones; registra las decisiones del estándar. | No |
+
+---
+
+### 2.1 Zonas del sistema (desde la 0.2.0)
+
+Las zonas son agrupaciones funcionales sin numeración propia:
+
+| Zona | Dónde vive | Referencia |
+|---|---|---|
+| **Constitución** | Marco meta-normativo: invariantes, principio, regla madre y formato de regla. | [core/constitucion.md](constitucion.md) |
+| **Núcleo común** | Mapa de lectura de una página y reglas y requisitos comunes existentes (`core/core-rules.md`, `core/maturity-model.md`, `core/documentation-system.md`). | [core/nucleo-comun.md](nucleo-comun.md) |
+| **Dominios** | Taxonomía experimental por naturaleza del trabajo, separada de tecnologías y contextos transversales. | [dominios/README.md](../dominios/README.md) |
+| **Tecnologías** | Perfiles opt-in existentes en `profiles/`. | `profiles/` |
+| **Adaptadores de agente** | Contrato común portable, plantilla del contrato del proyecto y adaptadores por agente; OpenCode es consumidor, no centro arquitectónico. | [guides/contrato-de-agentes.md](../guides/contrato-de-agentes.md); [templates/AGENTS.md](../templates/AGENTS.md); [guides/opencode.md](../guides/opencode.md) |
+| **Plantillas/skills** | Plantillas copiables y skills opcionales existentes. | `templates/`; `skills/` |
+
+### 2.2 Correspondencia con las capas heredadas 0–10
+
+Las capas 0–10 de la v0.1 se conservan como arquitectura heredada y no se renumeran. Su correspondencia con las zonas es la siguiente:
+
+| Capa heredada | Zona o soporte |
+|---|---|
+| 0 — Vocabulario y modelo de madurez | Constitución / Núcleo común y soporte |
+| 1 — CORE | Núcleo común |
+| 2 — Requisitos por nivel (L2/L3) | Núcleo común |
+| 3 — Perfiles tecnológicos | Tecnologías (y futura zona Dominios) |
+| 4 — Guías | Soporte |
+| 5 — Plantillas | Plantillas/skills |
+| 6 — Workflows | Soporte |
+| 7 — Sistema de validación | Soporte |
+| 8 — Integración con IA | Adaptadores de agente y soporte |
+| 9 — Distribución, versionado y gobernanza | Soporte |
+| 10 — Trazabilidad y decisiones | Soporte |
+
+Las referencias existentes a «capas 0–3» o a la numeración 0–10 mantienen su validez histórica hasta que los documentos correspondientes se revisen en su fase.
 
 ---
 

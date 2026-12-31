@@ -1,6 +1,6 @@
 # Sistema documental
 
-**Estado:** documento de la v0.1 que materializa el sistema documental; no crea obligaciones nuevas ni reglas propias.
+**Estado:** documento vigente (0.2.0) que materializa el sistema documental; no crea obligaciones nuevas ni reglas propias.
 **Alcance:** proyectos y componentes que adoptan el estándar, en L1, L2 y L3.
 **Relación:** el vocabulario, las capas y la precedencia se rigen por [core/README.md](README.md); las obligaciones universales están en [core/core-rules.md](core-rules.md); los requisitos por nivel, refuerzos y exenciones están en [core/maturity-model.md](maturity-model.md). Las obligaciones citadas por ID viven en esos documentos; este documento organiza y concreta su aplicación documental sin añadir requisitos ni identificadores nuevos.
 **Procedencia:** ver [decisions/provenance.md](../decisions/provenance.md).
@@ -24,6 +24,8 @@ Cuando una parte de este documento no incluye un ID de regla `CORE-*`, `L2-*` o 
 ## 1. Principios y objetivos
 
 El sistema documental define cómo organizar, crear, mantener y validar la documentación de un proyecto según su nivel de madurez, con una fuente única por tipo de información y sin burocracia innecesaria.
+
+**Aplicación a proyectos no software:** este sistema rige cualquier proyecto del estándar, con repositorio o sin él (documentación, formación, hardware, infraestructura). El [Núcleo común](nucleo-comun.md) ofrece el mapa de lectura y el [mapa del taller](../guides/mapa-taller-y-esqueleto.md) orienta sobre lugares posibles; este documento no los duplica ni impone `docs/` ni una organización común de carpetas. El soporte natural del proyecto (curso, carpeta compartida, dispositivo) es el lugar de trabajo, y el estado único puede vivir en un registro equivalente único y localizable cuando no exista repositorio (§16).
 
 Objetivos:
 
@@ -305,8 +307,8 @@ Documenta el contrato de una API expuesta a otros consumidores.
 Ubicación canónica única (R-01; [core/maturity-model.md](maturity-model.md) §9):
 
 - **L1:** la clasificación de las ocho dimensiones en L1 es recomendada. El registro de exenciones es obligatorio cuando existen exenciones (C-3). La sección «Nivel y estado» del README es la ubicación canónica en L1 y puede incluir fecha, versión del estándar, dimensiones/nivel, perfiles adoptados, exenciones (si hay) y próximo paso; no se añaden obligaciones documentales adicionales para L1.
-- **L2/L3:** `docs/state.md` como fuente única. Contiene nivel, refuerzos, exenciones (tabla con los campos de [core/maturity-model.md](maturity-model.md) §8), estado actual, en curso, pendientes/decisiones, último cierre/próximo paso y última validación. El README enlaza y no copia la tabla (L2-09; C-5/DR-05).
-- **Sin duplicidad:** no se crean dos registros (README y archivo) con datos contradictorios; el canónico es el indicado por nivel y el otro solo enlaza.
+- **L2/L3:** `docs/state.md` como fuente única, o registro equivalente único y localizable cuando el soporte natural del proyecto no es un repositorio (curso, dispositivo, carpeta compartida). El invariante es la fuente única, no el nombre del archivo. Contiene nivel, refuerzos, exenciones (tabla con los campos de [core/maturity-model.md](maturity-model.md) §8), estado actual, en curso, pendientes/decisiones, último cierre/próximo paso y última validación. El README o la entrada enlaza y no copia la tabla (L2-09; C-5/DR-05).
+- **Sin duplicidad:** no se crean dos registros (README y archivo, o dos registros equivalentes) con datos contradictorios; el canónico es el indicado por nivel y el otro solo enlaza.
 - **Formato:** el formato exacto de la plantilla se cierra en Fase 2/MVP-05 y se ajusta con los pilotos sin cambiar la fuente única.
 - **Separación del CHANGELOG:** el estado registra situación, pendientes y próximo paso; el CHANGELOG registra cambios por versión.
 
@@ -337,7 +339,7 @@ Actualización por documento: usar la columna «Se actualiza cuando…» de §2 
 | Información | Fuente canónica | Dónde solo se enlaza o se verifica coincidencia |
 |---|---|---|
 | Versión, tags y releases | `CHANGELOG.md`, `VERSION`/manifiesto y tag del proyecto (CORE-08, L2-05) | README/docs que citen la versión. |
-| Nivel, estado, pendientes y exenciones | Sección «Nivel y estado» del README en L1; `docs/state.md` en L2/L3 (C-5/DR-05) | README en L2/L3 y demás documentos. |
+| Nivel, estado, pendientes y exenciones | Sección «Nivel y estado» del README en L1; `docs/state.md` o registro equivalente único y localizable en L2/L3 (C-5/DR-05) | README en L2/L3 y demás documentos. |
 | Comandos de arranque, test y lint | README (CORE-02) | `AGENTS.md` puede repetir los esenciales y deben coincidir; docs enlazan. |
 | Arquitectura | `docs/architecture.md` o equivalente (L2-03, L3-01) | README, `AGENTS.md`, ADR (este registra decisiones, no el diagrama completo). |
 | Decisiones | ADR/MADR | Estado (pendientes) y otros docs que enlacen la decisión. |

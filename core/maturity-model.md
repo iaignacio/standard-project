@@ -1,6 +1,6 @@
 # Modelo de madurez L1/L2/L3
 
-**Estado:** documento normativo de la v0.1; materializa el modelo de madurez por riesgo.
+**Estado:** documento normativo vigente (0.2.0); materializa el modelo de madurez por riesgo.
 **Alcance:** todo proyecto que adopta el estándar; el nivel se asigna por componente desplegable, con refuerzos por área.
 **Relación:** el vocabulario, las capas y la precedencia se rigen por [core/README.md](README.md); las obligaciones universales están en [core/core-rules.md](core-rules.md). Este documento define la clasificación, los requisitos adicionales por nivel y las exenciones; no duplica el CORE ni define reglas propias de perfiles tecnológicos.
 **Procedencia:** ver [decisions/provenance.md](../decisions/provenance.md). Las fuentes de diseño históricas no forman parte de la distribución.
@@ -41,24 +41,37 @@ Principios:
 
 ## 3. Las ocho dimensiones de evaluación
 
-Cada dimensión se puntúa **bajo / medio / alto** para cada componente desplegable. La última columna indica el área a la que afectan los refuerzos si esa dimensión sale alta.
+Cada dimensión se puntúa **bajo / medio / alto** para cada componente desplegable, con independencia del dominio. Los ejemplos son orientativos y no constituyen listas de comprobación obligatorias; las necesidades propias de cada dominio viven en sus fichas y no se copian aquí. La última columna indica el área a la que afectan los refuerzos si esa dimensión sale alta.
 
 | # | Dimensión | Bajo | Medio | Alto | Área de refuerzo |
 |---|---|---|---|---|---|
-| 1 | **Criticidad / impacto del fallo** | Fallo molesto o recuperable sin impacto relevante | Afecta a usuarios o al equipo | Afecta a negocio, dinero, salud o seguridad | Toda la ingeniería (base L3) |
-| 2 | **Datos y persistencia** | Sin persistencia o datos regenerables sin coste | Persistencia recuperable con coste; datos no sensibles | Datos personales sensibles, financieros o irremplazables | Datos y operación (+ seguridad si son personales/sensibles) |
-| 3 | **Exposición** | Local, solo uso propio | Usuarios autenticados o red privada | Público en Internet o terceros | Seguridad, pruebas, operación |
+| 1 | **Criticidad / impacto del fallo** | Fallo molesto o recuperable sin impacto relevante | Afecta a destinatarios o al autor de forma no trivial | Afecta a dinero, salud, seguridad física, obligaciones con terceros cuyo incumplimiento cause daño real o trabajo ajeno irrecuperable | Toda la ingeniería (base L3) |
+| 2 | **Datos y persistencia** | Todo reponible sin coste relevante | Información o materiales difíciles de reponer o sensibles | Irremplazable, sensible a escala o de terceros sin copia | Datos y operación (+ seguridad si son personales/sensibles) |
+| 3 | **Exposición** | Solo el autor o círculo de confianza | Acceso restringido con autenticación o red privada, publicación unidireccional a terceros sin interacción ni datos de terceros, o formulario básico de contacto sin cuentas, pagos, datos sensibles ni contenido de usuarios | Público con interacción o aporte de datos personales que aumente materialmente la exposición (datos sensibles, cuentas de usuario, pagos, contenido aportado por usuarios, tratamiento a escala) o perjuicio real | Seguridad, pruebas, operación |
 | 4 | **Integraciones** | Sin integraciones o una no crítica | Varias integraciones o servicios | Múltiples integraciones críticas con contratos | Pruebas, operación, documentación de API |
-| 5 | **Impacto si se compromete la seguridad** | Acceso limitado o sin datos relevantes | Acceso limitado a datos internos | Credenciales, datos personales o capacidad de actuar por otros | Seguridad |
-| 6 | **Requisitos operativos** | Sin operación continua | Uso habitual por usuarios | SLA, cumplimiento legal/contractual o 24/7 | Operación y documentación |
+| 5 | **Impacto si se compromete la seguridad** | Acceso limitado o sin información relevante | Acceso limitado a información interna | Credenciales o capacidad de actuar por otros, datos personales o confidenciales, acceso a propiedad de terceros o daño físico | Seguridad |
+| 6 | **Requisitos operativos** | Uso puntual sin fechas comprometidas | Uso habitual, operación propia o fechas comprometidas con terceros sin penalización grave | Operación continua 24/7, SLA u obligaciones con terceros cuyo incumplimiento cause daño real | Operación y documentación |
 | 7 | **Mantenimiento previsto** | Desechable o corto plazo | Meses o años, 1–2 personas | Años, varios equipos o colaboradores | Documentación, ADR, gobernanza |
-| 8 | **Superficie de IA** | Sin agentes | Agentes con escritura en el repositorio | Agentes con acciones externas, infraestructura o datos sensibles | IA y seguridad |
+| 8 | **Superficie de IA** | Sin agentes | Agentes con escritura en el trabajo | Agentes con acciones externas, infraestructura, datos sensibles o materiales de terceros | IA y seguridad |
+
+Notas de las dimensiones:
+
+- **D2 (Datos y persistencia):** cubre información y materiales del trabajo, no solo persistencia de software: datos, documentos, originales, piezas, fotos y materiales de terceros.
+- **D1 (Criticidad / impacto del fallo):** la mera existencia de una obligación con terceros no eleva a alto; el umbral alto exige que su incumplimiento cause daño real. Cambio de semántica de clasificación aprobado en [ADR-0015](../decisions/0015-cierre-documental-y-candidata-0.2.0.md), pendiente de validación empírica (O-08).
+- **D3 (Exposición):** la publicación unidireccional (web estática, curso publicado, vídeo) sin interacción ni datos de terceros es como máximo nivel medio, no alto (ADR-0011). Un formulario básico de contacto sin cuentas, pagos, datos sensibles ni contenido de usuarios es D3 **medio**; alto exige que la interacción o el aporte de datos personales aumente materialmente la exposición (datos sensibles, cuentas, pagos, contenido de usuarios, tratamiento a escala) o perjuicio real. G-4 fija el suelo de al menos L2 para cualquier dato personal. Cambio de semántica de clasificación de [ADR-0015](../decisions/0015-cierre-documental-y-candidata-0.2.0.md), pendiente de validación empírica (O-08).
+- **D4 (Integraciones):** incluye dependencias externas e integraciones: todo lo que el proyecto no controla y de lo que depende (servicios, plataformas, proveedores, piezas, librerías).
+- **D6 (Requisitos operativos):** la mera existencia de un acuerdo escrito no eleva a alto; el umbral alto exige operación continua, SLA u obligación cuyo incumplimiento cause daño real. Este umbral es un cambio de semántica de clasificación aprobado en [ADR-0011](../decisions/0011-riesgo-universal-y-documentacion-proporcional.md), pendiente de validación en pilotos (O-08).
+- Las etiquetas de las dimensiones se mantienen con estas definiciones neutrales; su reconsideración queda cerrada sin renombrado ([ADR-0011](../decisions/0011-riesgo-universal-y-documentacion-proporcional.md), [ADR-0015](../decisions/0015-cierre-documental-y-candidata-0.2.0.md)).
 
 Reglas adicionales aprobadas:
 
 - **G-4 (datos personales):** cualquier tratamiento de datos personales implica **al menos L2** en los controles de seguridad y datos; se eleva a **L3** si existen datos sensibles, exposición pública o tratamiento a escala. Esta clasificación es interna y **no sustituye una evaluación jurídica de cumplimiento normativo**.
 - **Datos no regenerables:** si un componente guarda datos no regenerables, la dimensión 2 es al menos media → L2 (y L3 si son sensibles/irremplazables según impacto), lo que activa backups y recuperación probada (`L2-07`). Esto cubre la necesidad de protección de datos no regenerables sin ampliar el CORE.
 - **Secretos/credenciales de alto impacto:** aunque el componente sea pequeño, la dimensión 5 o 1 será alta → nivel base L3 del componente completo, con especial atención en seguridad y operación.
+
+### 3.1 Contexto Cliente
+
+Cliente es un contexto transversal, no un dominio ni una dimensión nueva ([ADR-0010](../decisions/0010-dominios-tecnologias-y-encaje-core-05-06.md)). No añade dimensiones: **modula las existentes**, especialmente D1 (terceros afectados por el error), D2 (materiales y datos de propiedad ajena), D3 (entrega a terceros) y D6 (fechas y aceptación). El riesgo inherente, el de tecnología y el de cliente se distinguen en el razonamiento de clasificación: una misma web puede tener riesgo inherente (contenido), de tecnología (CMS/hosting) y de cliente (materiales, plazos, confidencialidad), y cada fuente alimenta dimensiones distintas. Ejemplos orientativos: un formulario que recoge datos de clientes eleva D3 (y D2 si son sensibles); un encargo con fecha comprometida sin penalización grave es D6 medio; una nota que publica material embargado de un cliente afecta D2 y D3.
 
 ---
 
@@ -78,6 +91,8 @@ Regla de decisión aprobada (C-1):
 | **Medio** sin dimensiones altas: al menos dos dimensiones medias, o datos/exposición en nivel medio | L2 |
 | **Medio** aislado sin cumplir la condición anterior, o **bajo** | Resto → L1 (salvo refuerzos o reglas adicionales aplicables) |
 
+**Lectura de C-1:** L1 es el estado por defecto; no hay que «merecerlo», y el tamaño, la estética o el número de piezas no son disparadores. Los disparadores de subida son observables: material o información difícil de reponer o sensible (D2), entrega o publicación a terceros sin interacción (D3 media), varias dependencias externas o una crítica (D4), uso habitual, operación propia o fechas comprometidas (D6), horizonte de meses con 1–2 personas (D7) y agentes con escritura en el trabajo (D8) llevan a L2; daño a dinero, salud, seguridad física, obligaciones con terceros cuyo incumplimiento cause daño real o trabajo ajeno irrecuperable (D1), irremplazable o sensible a escala o de terceros sin copia (D2), público con interacción o datos de terceros que aumente materialmente la exposición (datos sensibles, cuentas, pagos, contenido de usuarios, escala) o perjuicio real (D3), dependencias críticas múltiples sin alternativa (D4), credenciales o capacidad de actuar por otros, confidencialidad o daño físico (D5), operación continua o compromiso cuyo incumplimiento daña de verdad (D6), años y varias personas o equipos (D7) y agentes con acciones externas, infraestructura o datos sensibles (D8) llevan a L3. **C-1.4 (en caso de duda):** la duda relevante es sobre si concurre un disparador observable que no se ha podido verificar; entonces la clasificación queda «Pendiente de evidencia» y, si hay que actuar antes de verificar, se aplica el nivel conservador. La duda sin disparador observable (complejidad aparente, tamaño, «por si acaso») no eleva el nivel.
+
 - El nivel base se calcula para el componente desplegable con sus ocho dimensiones; no se confunde con el tamaño del repositorio.
 - Cualquier dimensión alta fija el nivel base L3 del componente completo; no se limita a un área. Un componente L3 no puede mantener áreas con obligaciones L1 o L2 por el hecho de que la dimensión alta no afecte directamente a esas áreas.
 - En cada dimensión **media o alta** se anota una frase breve de justificación (el «por qué») en el registro de clasificación.
@@ -90,7 +105,7 @@ Regla de decisión aprobada (C-1):
 
 ### 5.1 Componente desplegable
 
-- **Componente desplegable:** unidad que se despliega o mantiene por separado. En un monolito puede ser un único componente; en un sistema con bot, API, base de datos, proxy e infraestructura, cada uno que se despliega o mantiene por separado puede clasificarse aparte.
+- **Componente desplegable:** unidad que se despliega, entrega, opera o mantiene por separado (servicio, sitio, curso, dispositivo, automatización, script). El término se conserva ([ADR-0011](../decisions/0011-riesgo-universal-y-documentacion-proporcional.md), confirmado en [ADR-0015](../decisions/0015-cierre-documental-y-candidata-0.2.0.md)); la definición no presupone software. En un monolito puede ser un único componente; en un sistema con bot, API, base de datos, proxy e infraestructura, cada uno que se despliega u opera por separado puede clasificarse aparte.
 - Si no se puede separar razonablemente, **se clasifica el conjunto**.
 - El nivel se asigna por componente desplegable; los refuerzos se aplican por área o regla dentro del componente.
 
@@ -141,7 +156,7 @@ L2 aplica a aplicaciones, APIs, bots y servicios con persistencia, integraciones
 | **L2-01** | **Puerta de calidad reproducible:** antes de integrar en la rama principal, ejecutar y registrar el resultado de formato/lint, tests, escaneo de secretos y revisión de dependencias. CI recomendada cuando exista una opción gratuita y sencilla (no obligatoria). Si hay CI, no se integra con CI roja; si no, se guarda evidencia local de la misma puerta (comando, fecha y resultado). Si hay equipo, protección de rama. | Revisión de comandos/configuración y de la evidencia de las últimas integraciones (CI si existe o registro local); muestra de un cambio que pasó por la puerta de calidad. | Plataforma sin CI gratuita/viable: no exime de la puerta de calidad; se cumple con comandos locales y evidencia registrada. Proyecto sin código (solo configuración) puede adaptar los checks a su naturaleza. |
 | **L2-02** | **Pruebas de integración** (amplía `CORE-06`) cuando hay persistencia o integraciones; pruebas deterministas con servicios desechables o stubs contractuales; estrategia de pruebas por riesgo registrada brevemente. | Revisión de la suite y ejecución; comprobar que los flujos críticos de integración tienen cobertura. | Servicio externo no automatizable: stubs/contratos + prueba manual documentada; no exime la lógica propia. |
 | **L2-03** | **Estructura modular y documentación técnica:** separación clara código/config/docs/tests; documentación breve de arquitectura (contexto/contenedores o equivalente) con integraciones y datos relevantes; ADR/MADR para decisiones significativas; deuda técnica registrada. | Revisión de estructura y documentos; ADR con contexto/opciones/decisión/consecuencias; deuda con responsable/próximo paso. | Proyecto pequeño de un solo módulo: el diagrama puede ser un esquema breve en README/docs; no necesita C4 completo. |
-| **L2-04** | **Flujo de cambios y revisión** (concreta `CORE-08`): ramas cortas y estrategia documentada; antes de integrar en la principal, PR o auto-revisión guiada del diff registrada (checklist/PR) en proyectos unipersonales; con equipo, PR y revisión por pares. Si hay CI, no se integra con CI roja; sin CI, evidencia de `L2-01`. | Revisión de PR/checklist, historial de ramas y evidencia de la puerta de calidad (CI si existe); muestreo de cambios recientes. | L2 unipersonal puede usar auto-revisión guiada registrada; no se exige revisor distinto ni se presenta como revisión independiente. |
+| **L2-04** | **Flujo de cambios y revisión** (concreta `CORE-08`): ramas cortas y estrategia documentada; antes de integrar en la principal, PR o auto-revisión guiada del diff registrada (checklist/PR) en proyectos unipersonales; con equipo, PR y revisión por pares. Si hay CI, no se integra con CI roja; sin CI, evidencia de `L2-01`. Sin control de versiones, el disparador es el flujo de cambios existente y la auto-revisión guiada registrada; no se exige Git (parte Git: `No aplica` motivado). | Revisión de PR/checklist, historial de ramas y evidencia de la puerta de calidad (CI si existe); muestreo de cambios recientes. | L2 unipersonal puede usar auto-revisión guiada registrada; no se exige revisor distinto ni se presenta como revisión independiente. |
 | **L2-05** | **Versiones y changelog** (concreta `CORE-08`): SemVer para librerías, APIs y artefactos con consumidores; CHANGELOG (formato Keep a Changelog o equivalente) cuando hay releases versionadas o consumidores externos —recomendado en todo L2—; tags trazables que apuntan a commits integrados. Conventional Commits recomendado; obligatorio solo si se automatiza changelog/versionado. | Comprobar versión/tag/CHANGELOG coherentes y que el tag es ancestro de la rama principal. | Servicio desplegado continuamente sin consumidores versionados: mantener changelog y trazabilidad del despliegue cuando corresponda, sin SemVer obligatorio. |
 | **L2-06** | **Seguridad de aplicación y cadena de suministro** (concreta `CORE-03`/`CORE-07` y amplía con G-4): controles básicos de secretos, autenticación/autorización si aplica, validación de entradas, manejo de errores y dependencias; SAST y escaneo de dependencias en la puerta de calidad (CI si existe o herramienta local registrada); actualización de dependencias recomendada; rotación documentada de secretos. Si hay datos personales, aplicar controles de seguridad y datos de L2 como mínimo (G-4). | Revisión de evidencia de la puerta de calidad (SAST/dependencias; CI si existe), configuración de auth y manejo de entradas/errores; evidencia de rotación documentada; revisión de datos personales. | Si no hay superficie web/API, adaptar los controles al tipo de entrada real; no se exime la gestión de secretos ni la cadena de suministro. |
 | **L2-07** | **Datos, backups y operación:** logs sin datos sensibles; healthchecks si se despliega como servicio; backups automáticos y **restauración comprobada** si hay datos no regenerables; rollback documentado. | Revisión de logs/configuración, prueba o fecha de restauración registrada, documento de rollback. | Datos 100% regenerables: no hay obligación de backup, basta declararlo. |
@@ -198,7 +213,8 @@ Lo siguiente es recomendación o guía, nunca obligación; si se omite no requie
 
 - Cambia una dimensión de bajo/medio a medio/alto (nuevos datos personales, exposición pública, más integraciones, requisitos legales, más personal, agentes con acciones externas).
 - Un incidente de seguridad o pérdida de datos revela un riesgo no clasificado.
-- El propietario lo decide aunque no se cumpla la regla (en caso de duda se sube).
+- El propietario lo decide aunque no se cumpla la regla (en caso de duda se sube, con la lectura de C-1.4 en §4).
+- Al retomar un proyecto tras una pausa, se revisa si algún disparador observable ha cambiado antes de reutilizar la clasificación anterior.
 
 ### 7.2 Cuándo bajar de nivel
 
@@ -264,10 +280,10 @@ El registro de clasificación contiene, como mínimo:
 **Ubicación canónica (C-5 / DR-05):**
 
 - **L1:** sección «Nivel y estado» del README.
-- **L2/L3:** `docs/state.md`; el README enlaza y no duplica.
+- **L2/L3:** `docs/state.md` o registro equivalente único y localizable cuando el soporte natural del proyecto no es un repositorio; el README o la entrada enlaza y no duplica.
 - Un solo registro canónico por proyecto; no se mantienen dos registros con datos contradictorios.
 
-La evidencia de la clasificación incluye las dimensiones puntuadas con su justificación (frase por dimensión media/alta), la fecha, la versión del estándar, los refuerzos aplicados, los perfiles adoptados y las exenciones vigentes. Los estados y la evidencia de validación se rigen por [validation/checklist.md](../validation/checklist.md); sin evidencia verificable no se declara cumplimiento.
+La evidencia de la clasificación incluye las dimensiones puntuadas con su justificación (frase por dimensión media/alta), la fecha, la versión del estándar, los refuerzos aplicados, los perfiles adoptados y las exenciones vigentes. La profundidad de la evidencia es proporcional al nivel y al riesgo de la regla: en L1 basta evidencia breve y verificable; en L2 y L3 se amplía solo hasta donde el riesgo y la regla lo exijan, sin expedientes universales. Los estados y la evidencia de validación se rigen por [validation/checklist.md](../validation/checklist.md); sin evidencia verificable no se declara cumplimiento.
 
 ---
 

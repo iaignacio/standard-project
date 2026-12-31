@@ -1,6 +1,6 @@
 # Perfil Docker (`DCK`)
 
-**Estado:** perfil normativo **opt-in** de la v0.1 si el proyecto lo adopta y usa contenedores/OCI; **Docker no es obligatorio en ningún nivel** y un proyecto sin contenedores no adopta este perfil.
+**Estado:** perfil normativo **opt-in** vigente (0.2.0). Usar contenedores/OCI lo convierte en candidato; obliga solo si el propietario lo adopta y la adopción queda registrada con fecha en el registro de estado. **Docker no es obligatorio en ningún nivel.**
 **Materializado en:** MVP-09 (2026-12-26); reglas `DCK-08`…`DCK-12` materializadas por las decisiones del propietario 1A–5A (2026-12-27).
 **Procedencia:** ver [decisions/provenance.md](../decisions/provenance.md); decisiones J-1, J-2, J-3, DR-07 y 1A–5A; CORE y modelo de madurez en [core/core-rules.md](../core/core-rules.md) y [core/maturity-model.md](../core/maturity-model.md).
 
@@ -15,7 +15,7 @@
 | **Alcance** | Proyectos que empaquetan o despliegan con Docker/Compose u OCI equivalente. Docker no es obligatorio en todos los proyectos (J-1). |
 | **Dependencias** | CORE y niveles; perfil del lenguaje si aplica; perfil Linux/infra en V1 para L3. |
 | **Madurez** | L1/L2/L3 según reglas y criterios de madurez de §3.1. |
-| **Adopción** | El proyecto declara explícitamente que adopta `DCK` en su registro de estado. Si no usa contenedores, no lo adopta y no le aplica. |
+| **Adopción** | Usar contenedores convierte `DCK` en candidato. Obliga solo cuando el propietario lo adopta y la adopción queda registrada con fecha en el registro de estado; sin adopción registrada, en auditoría se evalúa como «brechas si se adopta». |
 
 **Principio de evidencia.** No se confunde la disponibilidad de una configuración con la demostración de que se aplica. Se distingue: configuración declarada (`Dockerfile`, Compose, chart, manifiesto OCI); configuración renderizada (`docker compose config`, metadatos de imagen u OCI generados); configuración efectiva del runtime (`docker inspect`, namespaces, cgroups, capabilities, LSM, montajes y red efectivos); estado real de los procesos (árbol de procesos, helpers, UID/GID/grupos, capacidades, setuid/file capabilities, listeners); y comportamiento observable (pruebas positivas y negativas, conectividad, bypass, respuestas y auditoría). La disponibilidad de una configuración no demuestra que esa configuración se aplique realmente. La falta de acceso al runtime o de evidencia necesaria produce `Pendiente de evidencia`; no se convierte automáticamente en `No aplica`. No se rebajan obligaciones para facilitar el cierre de un nivel ni se confunde el coste de cumplir con el coste de demostrar el cumplimiento.
 

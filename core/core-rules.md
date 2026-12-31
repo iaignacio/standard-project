@@ -1,9 +1,12 @@
 # CORE — Reglas universales
 
-**Estado:** documento normativo de la v0.1; materializa las diez reglas universales del estándar.
+**Estado:** documento normativo vigente (0.2.0); materializa las diez reglas universales del estándar.
 **Alcance:** todo proyecto que adopta el estándar, en cualquier nivel.
 **Vocabulario y capas:** se rigen por [core/README.md](README.md). Este documento no añade reglas fuera de `CORE-01`…`CORE-10` ni dependencias de perfiles o tecnologías concretas.
 **Procedencia:** ver [decisions/provenance.md](../decisions/provenance.md). Las fuentes de diseño históricas no forman parte de la distribución.
+**Nota de formato (candidata 0.2.0, 2026-12-30):** el formato de regla de [core/constitucion.md](constitucion.md) rige reglas nuevas o revisadas. Las reglas `CORE-01`…`CORE-10` conservan en esta fase su texto, identificador y alcance; la adaptación de campos pendientes queda registrada como deuda.
+**Nota de encaje CORE-05/CORE-06 (candidata 0.2.0, 2026-12-30; cerrada 2026-12-31):** `CORE-05` y `CORE-06` permanecen en este documento de forma definitiva con alcance condicional («solo si hay código» / «lógica no trivial») y texto, identificador, alcance y evidencia intactos; se cierra el encaje provisional de [ADR-0010](../decisions/0010-dominios-tecnologias-y-encaje-core-05-06.md) sin traslado ni deprecación ([ADR-0015](../decisions/0015-cierre-documental-y-candidata-0.2.0.md); ver [dominios/README.md](../dominios/README.md)).
+**Nota de auditoría (candidata 0.2.0, 2026-12-30; cerrada 2026-12-31):** la auditoría individual de `CORE-01`…`CORE-10` para la Fase 4 está registrada en [ADR-0011](../decisions/0011-riesgo-universal-y-documentacion-proporcional.md); el texto, identificador, alcance y evidencia de cada regla permanecen intactos, y la ampliación del disparador de `CORE-04` queda decidida como «no ampliar» ([ADR-0015](../decisions/0015-cierre-documental-y-candidata-0.2.0.md)).
 
 ---
 
